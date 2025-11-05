@@ -78,6 +78,7 @@ class Expander(object):
         self.expand_val(variter, c)
 
     def process_buffr(self):
+        """TODO: Implement this function"""
         if not self._buffr:
             return
         if ":" not in self._buffr:
@@ -90,62 +91,17 @@ class Expander(object):
 
         if y.startswith("+"):
             y = y[1:]
-            if x in environ:
+            if x in environ and environ[x]:
                 self._result.append(y)
-            del self._buffr[:]
-            return
-
-        if y.startswith("-") or y.startswith("="):
-            _y = y[0]
+        elif y.startswith("-"):
             y = y[1:]
-            self._result.append(environ.get(x, y))
-            if _y == "=" and x not in environ:
-                environ.update({x: y})
-            del self._buffr[:]
-            return
-
-        if ":" not in y:
-            if not y:
-                raise ValueError("bad substitution")
-            if not y.isalnum():
-                raise ValueError(
-                    "{}: syntax error: operand expected (error token is {})".format(
-                        y, repr(y)
-                    )
-                )
-
-            if not _isint(y):
-                self._result.append(environ.get(x, ""))
-                del self._buffr[:]
-                return
-            self._result.append(environ.get(x, "")[int(y) :])
-            del self._buffr[:]
-            return
-
-        y, z = y.split(":", 1)
-        y, z = y.strip(), z.strip()
-
-        if not z or z.isalpha():
-            del self._buffr[:]
-            return
-
-        if not z.isalnum() and not _isint(z):
-            raise ValueError(
-                "{}: syntax error: operand expected (error token is {})".format(
-                    z, repr(z)
-                )
-            )
-
-        z = int(z)
-        if z < 0:
-            raise ValueError("{}: substring expression < 0".format(z))
-
-        if not y or not y.isdigit():
-            self._result.append(environ.get(x, "")[:z])
-            del self._buffr[:]
-            return
-        y = int(y)
-        self._result.append(environ.get(x, "")[y : y + z])
+            if x not in environ or not environ[x]:
+                self._result.append(y)
+            else:
+                self._result.append(environ[x])
+        else:
+            self._result.append(environ.get(x, ""))
+    
         del self._buffr[:]
 
     def expand_var(self, variter):
