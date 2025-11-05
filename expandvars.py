@@ -189,9 +189,6 @@ class Expander(object):
             )
 
         c = self._next_or_done(variter)
-        if not c:
-            self.process_buffr()
-            return
         if c == "$":
             self.expand_var(variter)
             return
