@@ -26,7 +26,7 @@ def _isint(val):
         return False
 
 
-class Expander(object):
+class Expander():
     """A class that helps expanding variables.
 
     Params:
