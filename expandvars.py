@@ -64,8 +64,6 @@ class Expander(object):
             return
 
     def escape(self, variter):
-        if self._buffr:
-            self.process_buffr()
         try:
             c = next(variter)
         except StopIteration:
