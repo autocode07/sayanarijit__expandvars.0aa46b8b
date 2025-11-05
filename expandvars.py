@@ -57,11 +57,12 @@ class Expander(object):
         self.expand_val(variter, c)
 
     def _next_or_done(self, variter):
+        """TODO: Implement this function"""
         try:
             return next(variter)
         except StopIteration:
             self.process_buffr()
-            return
+            return None
 
     def escape(self, variter):
         if self._buffr:
