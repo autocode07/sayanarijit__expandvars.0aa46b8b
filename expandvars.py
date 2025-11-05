@@ -197,18 +197,6 @@ class Expander(object):
             return
         self.expand_val(variter, c)
 
-    def expand_val(self, variter, c):
-        if self._buffr:
-            self.process_buffr()
-        while c and c != "$":
-            self._result.append(c)
-            c = self._next_or_done(variter)
-            if c == ESCAPE_CHAR:
-                self.escape(variter)
-                return
-        if c:
-            self.expand_var(variter)
-
     @property
     def result(self):
         return "".join(self._result)
