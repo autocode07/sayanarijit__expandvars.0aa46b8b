@@ -178,6 +178,12 @@ class Expander(object):
         self.expand_val(variter, c)
 
     def expand_modifier_var(self, variter):
+        if c == "$":
+            self.expand_var(variter)
+            return
+        if not c:
+            self.process_buffr()
+            return
         try:
             c = next(variter)
             while c != "}":
@@ -187,15 +193,9 @@ class Expander(object):
             raise ValueError(
                 "${{{}: {} was never closed.".format("".join(self._buffr), repr("{"))
             )
+        self.expand_val(variter, c)
 
         c = self._next_or_done(variter)
-        if not c:
-            self.process_buffr()
-            return
-        if c == "$":
-            self.expand_var(variter)
-            return
-        self.expand_val(variter, c)
 
     def expand_val(self, variter, c):
         if self._buffr:
