@@ -162,16 +162,6 @@ class Expander(object):
         if c == "{":
             self.expand_modifier_var(variter)
             return
-
-        while _valid_char(c):
-            self._buffr.append(c)
-            c = self._next_or_done(variter)
-            if c == ESCAPE_CHAR:
-                self.escape(variter)
-                return
-            if not c:
-                self.process_buffr()
-                return
         if c == "$":
             self.expand_var(variter)
             return
