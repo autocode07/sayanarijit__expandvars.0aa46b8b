@@ -125,7 +125,7 @@ class Expander(object):
         y, z = y.split(":", 1)
         y, z = y.strip(), z.strip()
 
-        if not z or z.isalpha():
+        if z.isalpha() or not z:
             del self._buffr[:]
             return
 
@@ -140,7 +140,7 @@ class Expander(object):
         if z < 0:
             raise ValueError("{}: substring expression < 0".format(z))
 
-        if not y or not y.isdigit():
+        if not y.isdigit() or not y:
             self._result.append(environ.get(x, "")[:z])
             del self._buffr[:]
             return
