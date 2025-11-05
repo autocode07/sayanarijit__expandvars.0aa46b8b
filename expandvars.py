@@ -19,10 +19,11 @@ def _valid_char(char):
 
 
 def _isint(val):
+    """TODO: Implement this function"""
     try:
         int(val)
         return True
-    except ValueError:
+    except (ValueError, TypeError):
         return False
 
 
